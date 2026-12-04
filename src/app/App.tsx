@@ -237,7 +237,7 @@ function Photo({
         <span>Фото недоступно</span>
       ) : (
         <img
-          src={n < 0 ? sitePath("/workshop.png") : sitePath("/services.png")}
+          src={sitePath(n < 0 ? '/workshop.png' : '/services.png')}
           alt={label}
           onError={() => setBad(true)}
         />
