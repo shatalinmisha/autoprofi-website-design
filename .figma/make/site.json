@@ -1,0 +1,10 @@
+{
+  "description": "Многостраничный сайт автосервиса «Автопрофи» в Гатчине помогает владельцам автомобилей узнать об услугах и записаться на обслуживание или ремонт.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
