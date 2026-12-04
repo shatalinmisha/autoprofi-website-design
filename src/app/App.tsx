@@ -19,7 +19,7 @@ import {
 import "./site.css";
 
 const sitePath = (path: string) =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 type Item = {
   id: string;
@@ -237,7 +237,7 @@ function Photo({
         <span>Фото недоступно</span>
       ) : (
         <img
-          src={n < 0 ? sitePath('/workshop.png') : sitePath('/services.png')}
+          src={n < 0 ? sitePath("/workshop.png") : sitePath("/services.png")}
           alt={label}
           onError={() => setBad(true)}
         />
@@ -277,7 +277,7 @@ function Section({
 }
 function Brand() {
   return (
-    <a href={sitePath('/')} className="brand">
+    <a href={sitePath("/")} className="brand">
       <span className="brand-icon">
         <Wrench size={22} />
       </span>
@@ -630,14 +630,20 @@ export default function App() {
   );
   const links = nav.map(([href, label]) => {
     const mega = href === "/uslugi" || href === "/equipment";
+
     return (
       <div className="nav-item" key={href}>
-        <a aria-current={href === "/" + base ? "page" : undefined} href={href}>
+        <a
+          aria-current={href === `/${base}` ? "page" : undefined}
+          href={sitePath(href)}
+          onClick={() => Mobile(false)}
+        >
           {label}
         </a>
+
         {mega && (
           <button
-            aria-label={"Категории: " + label}
+            aria-label={`Категории: ${label}`}
             aria-expanded={open === href}
             onClick={() => Open(open === href ? "" : href)}
           >
@@ -701,7 +707,7 @@ export default function App() {
         </div>
         {open && (
           <div className="mega wrap">
-            <a className="textlink" href={open}>
+            <a className="textlink" href={sitePath(open)}>
               Весь каталог <ArrowRight size={16} />
             </a>
             <div>
@@ -770,7 +776,7 @@ export default function App() {
                     text="Обслуживаем и ремонтируем легковые автомобили всех марок."
                   />
                 </div>
-                <a className="btn outline" href={sitePath('/uslugi')}>
+                <a className="btn outline" href={sitePath("/uslugi")}>
                   Все услуги <ArrowRight size={17} />
                 </a>
               </div>
@@ -785,7 +791,7 @@ export default function App() {
                     text="Поможем обсудить подбор и заказ оборудования для вашего автомобиля."
                   />
                 </div>
-                <a className="btn outline" href="/equipment">
+                <a className="btn outline" href={sitePath("/equipment")}>
                   Посмотреть оборудование <ArrowRight size={17} />
                 </a>
               </div>
@@ -833,7 +839,7 @@ export default function App() {
                     text="Демонстрационные карточки, не действующие акции."
                   />
                 </div>
-                <a className="btn outline" href={sitePath('/akcii')}>
+                <a className="btn outline" href={sitePath("/akcii")}>
                   Все предложения <ArrowRight size={17} />
                 </a>
               </div>
@@ -916,7 +922,7 @@ export default function App() {
                     title="Примеры выполненных работ"
                   />
                 </div>
-                <a className="btn outline" href={sitePath('/works')}>
+                <a className="btn outline" href={sitePath("/works")}>
                   Все работы <ArrowRight size={17} />
                 </a>
               </div>
@@ -934,7 +940,7 @@ export default function App() {
                     title="Полезные статьи для автомобилистов"
                   />
                 </div>
-                <a className="btn outline" href={sitePath('/stati')}>
+                <a className="btn outline" href={sitePath("/stati")}>
                   Все статьи <ArrowRight size={17} />
                 </a>
               </div>
@@ -966,11 +972,11 @@ export default function App() {
             <div className="page-head soft">
               <div className="wrap">
                 <div className="crumb">
-                  <a href={sitePath('/')}>Главная</a>
+                  <a href={sitePath("/")}>Главная</a>
                   <span>/</span>
                   {detail && (
                     <>
-                      <a href={"/" + base}>
+                      <a href={sitePath("/" + base)}>
                         {base === "uslugi" ? "Услуги" : "Статьи"}
                       </a>
                       <span>/</span>
@@ -1151,7 +1157,7 @@ export default function App() {
                         title={articles[0].title}
                         text={articles[0].text}
                       />
-                      <a className="btn primary" href={sitePath('//stati/oil')}>
+                      <a className="btn primary" href={sitePath("/stati/oil")}>
                         Читать статью <ArrowRight size={17} />
                       </a>
                     </div>
@@ -1219,7 +1225,7 @@ export default function App() {
               </Section>
             ) : (
               <Section>
-                <a href={sitePath('/')}>Вернуться на главную</a>
+                <a href={sitePath("/")}>Вернуться на главную</a>
               </Section>
             )}
           </>
@@ -1236,7 +1242,7 @@ export default function App() {
             </div>
             <nav aria-label="Навигация в подвале">
               {nav.slice(1).map(([href, label]) => (
-                <a key={href} href={href}>
+                <a key={href} href={sitePath(href)}>
                   {label}
                 </a>
               ))}
@@ -1254,9 +1260,9 @@ export default function App() {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} СТО «Автопрофи»</span>
-            <a href={sitePath('/privacy')}>Политика конфиденциальности</a>
-            <a href={sitePath('/privacy')}>Обработка персональных данных</a>
-            <a href={sitePath('/design')}>Дизайн-система</a>
+            <a href={sitePath("/privacy")}>Политика конфиденциальности</a>
+            <a href={sitePath("/privacy")}>Обработка персональных данных</a>
+            <a href={sitePath("/design")}>Дизайн-система</a>
           </div>
         </div>
       </footer>
